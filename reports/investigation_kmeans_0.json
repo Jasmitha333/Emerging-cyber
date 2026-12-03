@@ -1,0 +1,131 @@
+{
+  "behavior_id": "kmeans:0",
+  "profile": {
+    "behavior_id": "kmeans:0",
+    "status": "candidate",
+    "version": 1,
+    "observations": 553,
+    "anomalous_observations": 19,
+    "anomaly_rate": 0.034358047016274866,
+    "lifetime_anomaly_rate": 0.034358047016274866,
+    "rolling_observations": 100,
+    "rolling_anomalous_observations": 5,
+    "rolling_anomaly_rate": 0.05,
+    "eligible_for_review": true,
+    "first_seen": "2024-04-29T00:00:05.832736969+00:00",
+    "last_seen": "2024-04-29T00:59:53.424566031+00:00",
+    "last_transition_at": "2024-04-29T00:00:05.832736969+00:00",
+    "reviewer": null,
+    "review_reason": "Initial normal observation."
+  },
+  "observation_count": 553,
+  "anomaly_count": 19,
+  "anomaly_examples": [
+    {
+      "anomaly_score": 0.20269564242745974,
+      "anomaly_label": -1,
+      "kmeans_cluster": 0,
+      "dbscan_cluster": -1
+    },
+    {
+      "anomaly_score": 0.049451885365363935,
+      "anomaly_label": -1,
+      "kmeans_cluster": 0,
+      "dbscan_cluster": -1
+    },
+    {
+      "anomaly_score": 0.04216390106833412,
+      "anomaly_label": -1,
+      "kmeans_cluster": 0,
+      "dbscan_cluster": 5
+    },
+    {
+      "anomaly_score": 0.04184736181305582,
+      "anomaly_label": -1,
+      "kmeans_cluster": 0,
+      "dbscan_cluster": -1
+    },
+    {
+      "anomaly_score": 0.039928553740301576,
+      "anomaly_label": -1,
+      "kmeans_cluster": 0,
+      "dbscan_cluster": -1
+    },
+    {
+      "anomaly_score": 0.033196423796614805,
+      "anomaly_label": -1,
+      "kmeans_cluster": 0,
+      "dbscan_cluster": -1
+    },
+    {
+      "anomaly_score": 0.03295597575958453,
+      "anomaly_label": -1,
+      "kmeans_cluster": 0,
+      "dbscan_cluster": -1
+    },
+    {
+      "anomaly_score": 0.03163380185283793,
+      "anomaly_label": -1,
+      "kmeans_cluster": 0,
+      "dbscan_cluster": -1
+    },
+    {
+      "anomaly_score": 0.030390779241805332,
+      "anomaly_label": -1,
+      "kmeans_cluster": 0,
+      "dbscan_cluster": -1
+    },
+    {
+      "anomaly_score": 0.029508459491366934,
+      "anomaly_label": -1,
+      "kmeans_cluster": 0,
+      "dbscan_cluster": -1
+    }
+  ],
+  "dbscan_cluster_distribution": {
+    "0": 160,
+    "2": 98,
+    "-1": 93,
+    "1": 92,
+    "3": 35,
+    "8": 24,
+    "10": 15,
+    "4": 13,
+    "5": 12,
+    "9": 11
+  },
+  "knowledge_evidence": [
+    {
+      "chunk_id": "unsupervised_analysis.md:1",
+      "source": "unsupervised_analysis.md",
+      "text": "features into a lower-dimensional representation while retaining as much variance as possible. Evaluation: Silhouette score, Davies-Bouldin score, and Calinski-Harabasz score measure aspects of clustering structure. They do not measure attack detection accuracy when ground-truth labels are unavailable. Important interpretation rule: An anomaly is a candidate for investigation, not proof of malicious activity. Results must be interpreted using network context and supporting evidence.",
+      "similarity": 0.5368739366531372
+    },
+    {
+      "chunk_id": "unsupervised_analysis.md:0",
+      "source": "unsupervised_analysis.md",
+      "text": "# Unsupervised Network Behaviour Analysis Unsupervised learning identifies structure and unusual patterns without requiring labelled attack examples. Isolation Forest: Isolation Forest detects observations that are easier to isolate through random feature splits. Its anomaly score represents relative unusualness under the trained model. It does not establish whether an observation is malicious. DBSCAN: DBSCAN groups observations based on density. Points that do not belong to sufficiently dense regions can be marked as noise with label -1. K-Means: K-Means partitions observations into a predefined number of clusters. Cluster IDs are arbitrary identifiers and do not represent attack categories. PCA: Principal Component Analysis transforms features into a lower-dimensional representation while retaining as much variance as possible. Evaluation: Silhouette score, Davies-Bouldin score, and",
+      "similarity": 0.45410749316215515
+    },
+    {
+      "chunk_id": "zeek_conn_log.md:0",
+      "source": "zeek_conn_log.md",
+      "text": "# Zeek Connection Logs Zeek conn.log records network connection activity for both TCP and UDP. Important fields include: - ts: timestamp of the connection. - uid: unique Zeek connection identifier. - id.orig_h and id.resp_h: originator and responder addresses. - id.orig_p and id.resp_p: originator and responder ports. - proto: transport protocol. - service: identified application service. - duration: connection duration. - orig_bytes and resp_bytes: payload bytes in each direction. - conn_state: summarized connection state. - orig_pkts and resp_pkts: packet counts in each direction. Connection records describe communication characteristics, not definitive attack labels. Unusual duration, byte counts, packet ratios, ports, or connection states may deserve investigation. However, an unusual value is not automatically malicious. The uid and endpoint addresses are useful for investigation",
+      "similarity": 0.39761117100715637
+    },
+    {
+      "chunk_id": "qbee_workflow.md:0",
+      "source": "qbee_workflow.md",
+      "text": "# QBEE - Quarantined Behaviour Evolution Engine QBEE manages observed network behaviour profiles using three states: Candidate: A behaviour profile that has not been approved as trusted. It may become eligible for human review after satisfying observation and anomaly-rate requirements. Isolated: A behaviour profile that exceeds configured anomaly thresholds or is rejected during review. It is not trusted. Trusted: A profile explicitly approved by a human reviewer. QBEE tracks: - Observation counts. - Lifetime anomaly counts. - Lifetime anomaly rates. - Rolling anomaly statistics. - Profile versions. - State transition history. - Human review history. Recovery: An isolated profile may return to candidate when its recent behaviour satisfies the configured recovery criteria. Human approval: Recovery never automatically promotes a profile to trusted. Trusted promotion requires explicit",
+      "similarity": 0.3557138442993164
+    },
+    {
+      "chunk_id": "zeek_conn_log.md:1",
+      "source": "zeek_conn_log.md",
+      "text": "tates may deserve investigation. However, an unusual value is not automatically malicious. The uid and endpoint addresses are useful for investigation and correlation. They should not automatically become model features because they may introduce identifiers or dataset-specific patterns. Official reference: https://docs.zeek.org/en/current/reference/logs/conn.html",
+      "similarity": 0.2561183571815491
+    }
+  ],
+  "interpretation_warning": "Anomaly scores and clustering results indicate statistical behaviour, not confirmed malicious activity.",
+  "data_boundary": "IP addresses and unique connection identifiers are excluded from investigation evidence."
+}

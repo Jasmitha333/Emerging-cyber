@@ -1,0 +1,6 @@
+behavior_id,status,version,observations,anomalous_observations,anomaly_rate,lifetime_anomaly_rate,rolling_observations,rolling_anomalous_observations,rolling_anomaly_rate,eligible_for_review,first_seen,last_seen,last_transition_at,reviewer,review_reason
+kmeans:0,candidate,1,553,19,0.034358047016274866,0.034358047016274866,100,5,0.05,True,2024-04-29T00:00:05.832736969+00:00,2024-04-29T00:59:53.424566031+00:00,2024-04-29T00:00:05.832736969+00:00,,Initial normal observation.
+kmeans:1,candidate,3,381,25,0.06561679790026247,0.06561679790026247,100,7,0.07,True,2024-04-29T00:00:15.301745892+00:00,2024-04-29T00:58:34.544512033+00:00,2024-04-29T00:36:39.899768114+00:00,,Recent behaviour improved; returned to candidate for continued observation.
+kmeans:2,isolated,1,107,59,0.5514018691588785,0.5514018691588785,100,52,0.52,False,2024-04-29T00:00:15.301794052+00:00,2024-04-29T00:58:34.544553995+00:00,2024-04-29T00:00:15.301794052+00:00,,Initial anomalous observation.
+kmeans:4,isolated,1,13,13,1.0,1.0,13,13,1.0,False,2024-04-29T00:08:22.131541014+00:00,2024-04-29T00:40:43.581325054+00:00,2024-04-29T00:08:22.131541014+00:00,,Initial anomalous observation.
+kmeans:3,isolated,1,1,1,1.0,1.0,1,1,1.0,False,2024-04-29T00:21:27.186167955+00:00,2024-04-29T00:21:27.186167955+00:00,2024-04-29T00:21:27.186167955+00:00,,Initial anomalous observation.

@@ -1,0 +1,32 @@
+[
+  {
+    "chunk_id": "qbee_workflow.md:0",
+    "source": "qbee_workflow.md",
+    "text": "# QBEE - Quarantined Behaviour Evolution Engine\n\nQBEE manages observed network behaviour profiles using three states:\n\nCandidate:\nA behaviour profile that has not been approved as trusted. It may become eligible for human review after satisfying observation and anomaly-rate requirements.\n\nIsolated:\nA behaviour profile that exceeds configured anomaly thresholds or is rejected during review. It is not trusted.\n\nTrusted:\nA profile explicitly approved by a human reviewer.\n\nQBEE tracks:\n- Observation counts.\n- Lifetime anomaly counts.\n- Lifetime anomaly rates.\n- Rolling anomaly statistics.\n- Profile versions.\n- State transition history.\n- Human review history.\n\nRecovery:\nAn isolated profile may return to candidate when its recent behaviour satisfies the configured recovery criteria.\n\nHuman approval:\nRecovery never automatically promotes a profile to trusted. Trusted promotion requires explici"
+  },
+  {
+    "chunk_id": "qbee_workflow.md:1",
+    "source": "qbee_workflow.md",
+    "text": "fies the configured recovery criteria.\n\nHuman approval:\nRecovery never automatically promotes a profile to trusted. Trusted promotion requires explicit human approval.\n\nSecurity boundary:\nThe knowledge assistant may explain profile history and provide supporting cybersecurity information. It must not independently change QBEE states, approve profiles, or modify anomaly scores."
+  },
+  {
+    "chunk_id": "unsupervised_analysis.md:0",
+    "source": "unsupervised_analysis.md",
+    "text": "# Unsupervised Network Behaviour Analysis\n\nUnsupervised learning identifies structure and unusual patterns without requiring labelled attack examples.\n\nIsolation Forest:\nIsolation Forest detects observations that are easier to isolate through random feature splits. Its anomaly score represents relative unusualness under the trained model. It does not establish whether an observation is malicious.\n\nDBSCAN:\nDBSCAN groups observations based on density. Points that do not belong to sufficiently dense regions can be marked as noise with label -1.\n\nK-Means:\nK-Means partitions observations into a predefined number of clusters. Cluster IDs are arbitrary identifiers and do not represent attack categories.\n\nPCA:\nPrincipal Component Analysis transforms features into a lower-dimensional representation while retaining as much variance as possible.\n\nEvaluation:\nSilhouette score, Davies-Bouldin score,"
+  },
+  {
+    "chunk_id": "unsupervised_analysis.md:1",
+    "source": "unsupervised_analysis.md",
+    "text": "s features into a lower-dimensional representation while retaining as much variance as possible.\n\nEvaluation:\nSilhouette score, Davies-Bouldin score, and Calinski-Harabasz score measure aspects of clustering structure. They do not measure attack detection accuracy when ground-truth labels are unavailable.\n\nImportant interpretation rule:\nAn anomaly is a candidate for investigation, not proof of malicious activity. Results must be interpreted using network context and supporting evidence."
+  },
+  {
+    "chunk_id": "zeek_conn_log.md:0",
+    "source": "zeek_conn_log.md",
+    "text": "# Zeek Connection Logs\n\nZeek conn.log records network connection activity for both TCP and UDP.\n\nImportant fields include:\n\n- ts: timestamp of the connection.\n- uid: unique Zeek connection identifier.\n- id.orig_h and id.resp_h: originator and responder addresses.\n- id.orig_p and id.resp_p: originator and responder ports.\n- proto: transport protocol.\n- service: identified application service.\n- duration: connection duration.\n- orig_bytes and resp_bytes: payload bytes in each direction.\n- conn_state: summarized connection state.\n- orig_pkts and resp_pkts: packet counts in each direction.\n\nConnection records describe communication characteristics, not definitive attack labels.\n\nUnusual duration, byte counts, packet ratios, ports, or connection states may deserve investigation. However, an unusual value is not automatically malicious.\n\nThe uid and endpoint addresses are useful for investigat"
+  },
+  {
+    "chunk_id": "zeek_conn_log.md:1",
+    "source": "zeek_conn_log.md",
+    "text": "states may deserve investigation. However, an unusual value is not automatically malicious.\n\nThe uid and endpoint addresses are useful for investigation and correlation. They should not automatically become model features because they may introduce identifiers or dataset-specific patterns.\n\nOfficial reference:\nhttps://docs.zeek.org/en/current/reference/logs/conn.html"
+  }
+]

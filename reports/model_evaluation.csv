@@ -1,0 +1,3 @@
+method,cluster_count,samples_evaluated,noise_count,noise_percentage,silhouette_score,davies_bouldin_score,calinski_harabasz_score
+K-Means,5,1055,0,0.0,0.5980363920264413,0.6243638274334784,291.3232523433109
+DBSCAN,12,923,132,12.511848341232227,0.9744921519049823,0.04805461010974362,53508.12159457522

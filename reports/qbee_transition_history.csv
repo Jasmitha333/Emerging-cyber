@@ -1,0 +1,8 @@
+behavior_id,from_status,to_status,timestamp,reason,actor,profile_version
+kmeans:0,,candidate,2024-04-29T00:00:05.832736969+00:00,Initial normal observation.,system,1
+kmeans:1,,candidate,2024-04-29T00:00:15.301745892+00:00,Initial normal observation.,system,1
+kmeans:2,,isolated,2024-04-29T00:00:15.301794052+00:00,Initial anomalous observation.,system,1
+kmeans:4,,isolated,2024-04-29T00:08:22.131541014+00:00,Initial anomalous observation.,system,1
+kmeans:3,,isolated,2024-04-29T00:21:27.186167955+00:00,Initial anomalous observation.,system,1
+kmeans:1,candidate,isolated,2024-04-29T00:24:36.445425034+00:00,Recent anomaly rate exceeded the configured threshold.,,2
+kmeans:1,isolated,candidate,2024-04-29T00:36:39.899768114+00:00,Recent behaviour improved; returned to candidate for continued observation.,,3
